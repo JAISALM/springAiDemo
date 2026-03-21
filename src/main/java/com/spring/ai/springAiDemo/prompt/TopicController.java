@@ -1,6 +1,7 @@
 package com.spring.ai.springAiDemo.prompt;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -11,8 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
 public class TopicController {
     private final ChatClient chatClient;
 
-    public TopicController(ChatClient.Builder chatClientBuilder) {
-        this.chatClient = chatClientBuilder.build();
+    public TopicController(@Qualifier("ollamaChatClient") ChatClient chatClient) {
+        this.chatClient = chatClient;
     }
 //http://localhost:8082/topic/blog?topic=football boots
     @GetMapping("/blog")

@@ -19,8 +19,16 @@ public class ChatController {
     } and we need to configure two beans in configuration class
     * */
 
-    public ChatController(ChatClient.Builder chatClientBuilder) {
+    //Parameter 0 of constructor in com.spring.ai.springAiDemo.chat.ChatController required a bean of type 'org.springframework.ai.chat.client.ChatClient$Builder' that could not be found.
+    //Action:
+    //Consider defining a bean of type 'org.springframework.ai.chat.client.ChatClient$Builder' in your configuration.
+    //we will get the error for below method since we mentioned spring not to look up for autoconfiguration and we use builder
+    //we should use Qualifier here and inject the dependency
+    /*public ChatController(ChatClient.Builder chatClientBuilder) {
         this.chatClient = chatClientBuilder.build();
+    }*/
+    public ChatController(@Qualifier("ollamaChatClient") ChatClient chatClient) {
+        this.chatClient = chatClient;
     }
     @GetMapping("/chat")
     public String chat(){
