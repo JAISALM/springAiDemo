@@ -1,5 +1,8 @@
 package com.spring.ai.springAiDemo.multimodel.audio;
 
+/*
+ * DISABLED: Requires OpenAI API. Commented out to run with local models only.
+ * Uncomment and add spring-ai-starter-model-openai dependency to use.
 
 import org.springframework.ai.openai.OpenAiAudioSpeechModel;
 import org.springframework.ai.openai.OpenAiAudioSpeechOptions;
@@ -26,10 +29,10 @@ public class AudioGenerator {
             @RequestParam(defaultValue = "It's a great time to be a Java & Spring Developer!") String text) {
 
         var options = OpenAiAudioSpeechOptions.builder()
-                .model("tts-1-hd") // or "tts-1-hd" for higher quality
-                .voice(OpenAiAudioApi.SpeechRequest.Voice.ALLOY) // ALLOY, ECHO, FABLE, ONYX, NOVA, SHIMMER
+                .model("tts-1-hd")
+                .voice(OpenAiAudioApi.SpeechRequest.Voice.ALLOY)
                 .responseFormat(OpenAiAudioApi.SpeechRequest.AudioResponseFormat.MP3)
-                .speed(1.0) // 0.25 to 4.0
+                .speed(1.0)
                 .build();
 
         TextToSpeechPrompt speechPrompt = new TextToSpeechPrompt(text, options);
@@ -44,3 +47,4 @@ public class AudioGenerator {
     }
 
 }
+ */

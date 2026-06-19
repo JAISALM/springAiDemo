@@ -1,5 +1,8 @@
 package com.spring.ai.springAiDemo.multimodel.image;
 
+/*
+ * DISABLED: Requires OpenAI API for image generation. Commented out to run with local models only.
+ * Uncomment and add spring-ai-starter-model-openai dependency to use.
 
 import org.springframework.ai.image.ImageModel;
 import org.springframework.ai.image.ImagePrompt;
@@ -34,7 +37,7 @@ public class ImageGeneration {
                                 .style("vivid")
                                 .width(1024)
                                 .height(1024)
-                                .N(1) // REQUIRED for dall-e-3
+                                .N(1)
                                 .build()
                 )
         );
@@ -48,3 +51,4 @@ public class ImageGeneration {
     }
 
 }
+ */

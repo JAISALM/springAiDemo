@@ -1,5 +1,6 @@
 package com.spring.ai.springAiDemo.chat;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -7,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
 
+@Slf4j
 @RestController
 public class ChatController {
     private final ChatClient chatClient;
@@ -32,6 +34,7 @@ public class ChatController {
     }
     @GetMapping("/chat")
     public String chat(){
+        log.info("Chat request received");
         return chatClient.prompt().user("tell me about java threads evolution in 100 sentences").call().content();
     }
     @GetMapping("/chat2")
@@ -41,6 +44,7 @@ public class ChatController {
 
     @GetMapping(value = "/chat3")
     public Flux<String> chat3() {
+        log.info("Chat3 request received");
         return chatClient.prompt()
                 .user("Explain Java threads evolution in 5 points")
                 .stream()
@@ -48,6 +52,7 @@ public class ChatController {
     }
     @GetMapping(value = "/chat-stream", produces = "text/event-stream")
     public Flux<String> chatStream() {
+        log.info("Chat stream request received");
         return chatClient.prompt()
                 .user("Explain Java threads evolution in 5sentences")
                 .stream()
@@ -56,6 +61,7 @@ public class ChatController {
 
     @GetMapping(value = "/chat-tokens", produces = "text/event-stream")
     public Flux<String> chatTokens() {
+        log.info("Chat tokens request received");
         return chatClient.prompt()
                 .user("Tell me about Java threads in 5 sentences")
                 .stream()
@@ -65,6 +71,7 @@ public class ChatController {
 
     @GetMapping(value = "/code")
     public ChatResponse getJoke() {
+        log.info("Code generation request received");
         return chatClient.prompt()
                 .user("write a small algorithm which is used in modern banking applications")
                 .call().chatResponse();

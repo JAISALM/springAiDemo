@@ -8,8 +8,8 @@ import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.reader.TextReader;
 import org.springframework.ai.transformer.splitter.TokenTextSplitter;
 import org.springframework.ai.vectorstore.SimpleVectorStore;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.Resource;
@@ -20,6 +20,7 @@ import java.nio.file.Paths;
 import java.util.List;
 
 @Configuration
+@ConditionalOnBean(EmbeddingModel.class)
 public class RagConfiguration {
     private static final Logger log = LoggerFactory.getLogger(RagConfiguration.class);
     private final String vectorStoreName="vectorstore.json";
@@ -40,11 +41,12 @@ public class RagConfiguration {
 
     @Bean
     //embedding models converts the text ino float value we store in database
-    SimpleVectorStore simpleVectorStore(@Qualifier("ollamaEmbeddingModel") EmbeddingModel embeddingModel) {
+    SimpleVectorStore simpleVectorStore(EmbeddingModel embeddingModel) {
+        log.info("Creating SimpleVectorStore with embedding model");
         SimpleVectorStore simpleVectorStore = SimpleVectorStore.builder(embeddingModel).build();
         var vectorStoreFile = getVectorStoreFile();
         if (vectorStoreFile.exists()) {
-            log.info("VEctor store files are already exists: {}", vectorStoreFile);
+            log.info("Vector store file already exists: {}", vectorStoreFile);
             simpleVectorStore.load(vectorStoreFile);
         }else{
             log.info("Creating new vector store file: {}", vectorStoreFile);
@@ -60,9 +62,17 @@ public class RagConfiguration {
         return simpleVectorStore;
     }
 
+    // private File getVectorStoreFile() {
+    //     Path path = Paths.get("src","main","resources","data");
+    //     String absolutePath = path.toFile().getAbsolutePath() + "/" + vectorStoreName;
+    //     return new File(absolutePath);
+    // }
     private File getVectorStoreFile() {
-        Path path = Paths.get("src","main","resources","data");
-        String absolutePath = path.toFile().getAbsolutePath() + "/" + vectorStoreName;
-        return new File(absolutePath);
+        String userDir = System.getProperty("user.dir");
+        Path basePath = Paths.get(userDir, "src", "main", "resources", "data");
+        if (!basePath.toFile().exists()) {
+            basePath = Paths.get(userDir, "springAiDemo", "src", "main", "resources", "data");
+        }
+        return basePath.resolve(vectorStoreName).toFile();
     }
 }
